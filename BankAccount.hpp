@@ -10,14 +10,16 @@ class BankAccount{
     string accountNumber;
     double balance;
 
-    BankAccount(string accountNumber, double balance) :
-        accountNumber(accountNumber), balance(balance){};
+    
 
 
 
 
     public:
 
+    BankAccount(string accountNumber, double balance) :
+        accountNumber(accountNumber), balance(balance){};
+        
     class Transaction {
         private:
         public:

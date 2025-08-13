@@ -23,7 +23,7 @@ void BankAccount::Transaction::deposit(BankAccount& accountNumber, double amount
     cout << newBalance;
 };
 
-void BankAccount::Transaction::deposit(BankAccount& accountNumber, double amount){
+void BankAccount::Transaction::withdraw(BankAccount& accountNumber, double amount){
     double oldBalance = accountNumber.getBalance();
 
     if(amount < oldBalance){
