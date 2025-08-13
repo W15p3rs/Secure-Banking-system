@@ -1,10 +1,14 @@
 #include "BankAccount.hpp"
 
-string BankAccount::getAccountNumber(){
+BankAccount::BankAccount(std::string accNumber, double initialBalance) 
+    : accountNumber(accNumber), balance(initialBalance) {}
+
+
+string BankAccount::getAccountNumber() const{
     return accountNumber;
 }
 
-double BankAccount::getBalance(){
+double BankAccount::getBalance() const{
     return balance;
 }
 
@@ -17,21 +21,27 @@ void BankAccount::setBalance(double newBalance){
 };
 
 void BankAccount::Transaction::deposit(BankAccount& accountNumber, double amount){
-    double oldBalance = accountNumber.getBalance();
-    double newBalance = oldBalance + amount;
-    accountNumber.setBalance(newBalance);
-    cout << newBalance;
-};
+    if(amount > 0){
+        accountNumber.balance += amount;
 
-void BankAccount::Transaction::withdraw(BankAccount& accountNumber, double amount){
-    double oldBalance = accountNumber.getBalance();
-
-    if(amount < oldBalance){
-        double newBalance = oldBalance - amount;
-        accountNumber.setBalance(newBalance);
-        cout << newBalance;
+        cout << "Deposit Successful! New balance: " 
+             << accountNumber.balance << endl;
     }
     else{
-        return;
+        cout << "Invalid deposit amount." << endl;
+    }
+};
+
+bool BankAccount::Transaction::withdraw(BankAccount& accountNumber, double amount){
+    if(amount > 0 && amount <= accountNumber.balance){
+        
+        accountNumber.balance -= amount;
+        cout << "Withdrawal successful! New balance: "
+             << accountNumber.balance << endl;
+        return true;
+    }
+    else{
+        cout << "Invalid amount or insufficient funds." << endl;
+        return false;
     }
 }

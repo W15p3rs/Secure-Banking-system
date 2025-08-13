@@ -21,6 +21,9 @@ BankAccount::Transaction withdraw1;
 withdraw1.withdraw(*account2, 500);
 //
 
+BankAccount* account3 = myBank.findAccount("1003");
+
+myBank.transferMoney("1001", "1003", 1000);
 
   return 0;
 }
