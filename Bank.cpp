@@ -3,17 +3,11 @@
 #include <iostream>
 #include <string>
 
-void Bank::createAccount() {
-    std::string accNumber;
-    double initialBalance;
-
-    std::cout << "Enter account number: ";
-    std::cin >> accNumber;
-    std::cout << "Enter initial balance: ";
-    std::cin >> initialBalance;
+void Bank::createAccount(string accNumber,double initialBalance) {
 
     BankAccount newAccount(accNumber, initialBalance);
     BankAccounts.push_back(newAccount);
+
 }
 
 BankAccount* Bank::findAccount(const std::string& accountNumber){

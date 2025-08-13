@@ -8,7 +8,7 @@ class Bank {
     public:
     
     vector <BankAccount&> BankAccounts;
-    void createAccount();
+    void createAccount(string accNumber,double initialBalance);
 
     BankAccount* findAccount(const std::string& accountNumber);
 
